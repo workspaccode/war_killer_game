@@ -1,0 +1,57 @@
+{
+  "@@locale": "ar",
+  "appTitle": "حرب القاتل",
+
+  "menuStartGame": "ابدأ اللعبة",
+  "menuSelectCharacter": "اختر شخصية",
+  "menuProfile": "الملف الشخصي",
+  "menuSettings": "الإعدادات",
+  "menuEnemyInfo": "معلومات الأعداء",
+  "menuSelectedCharacter": "الشخصية المختارة: {name}",
+
+  "errorTitle": "خطأ",
+  "errorNoCharacter": "لم يتم اختيار شخصية. ارجع واختر واحدة.",
+
+  "selectCharacterTitle": "اختر شخصية",
+
+  "profileTitle": "الملف الشخصي",
+  "profileLevel": "المستوى",
+  "profileExperience": "الخبرة",
+  "profileBestScore": "أعلى نتيجة",
+  "profileRename": "إعادة تسمية",
+  "profileResetProgress": "إعادة تعيين التقدم",
+  "profilePlayerName": "اسم اللاعب",
+  "actionCancel": "إلغاء",
+  "actionSave": "حفظ",
+
+  "settingsTitle": "الإعدادات",
+  "settingsMusicVolume": "صوت الموسيقى",
+  "settingsSfxVolume": "صوت المؤثرات",
+  "settingsLanguage": "اللغة",
+  "languageSystem": "افتراضي النظام",
+  "languageEnglish": "English",
+  "languageArabic": "العربية",
+
+  "enemyInfoTitle": "معلومات الأعداء",
+  "enemyStatHp": "صحة",
+  "enemyStatAtk": "هجوم",
+  "enemyStatSpeed": "سرعة",
+  "enemyGoblinName": "جوبلن",
+  "enemyGoblinDescription": "عدو أساسي. يتحرك نحو اللاعب ويهاجم عند الاقتراب.",
+
+  "gameTitle": "لعبة - {name}",
+  "gameHudHp": "صحة: {hp} / {max}",
+  "gameHudScoreEnemies": "النتيجة: {score}    الأعداء: {count}",
+  "gameDirLeft": "يسار",
+  "gameDirRight": "يمين",
+  "gameDirForward": "أمام",
+  "gameDirBackward": "خلف",
+  "gameActionAttack": "هجوم",
+
+  "resultVictoryTitle": "انتصار!",
+  "resultGameOverTitle": "انتهت اللعبة",
+  "resultVictoryBody": "هزمت كل الأعداء. النتيجة: {score}",
+  "resultDefeatBody": "تمت هزيمتك. النتيجة: {score}",
+  "resultMainMenu": "القائمة الرئيسية",
+  "resultRetry": "إعادة"
+}

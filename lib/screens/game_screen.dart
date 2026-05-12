@@ -4,6 +4,7 @@ import 'package:flutter_cube/flutter_cube.dart' as cube;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../constants/game_constants.dart';
+import '../l10n/generated/app_localizations.dart';
 import '../models/character.dart';
 import '../state/game_state_notifier.dart';
 
@@ -69,7 +70,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
       }
     }
 
-    final toRemove = _enemyObjects.keys.where((id) => !liveIds.contains(id)).toList();
+    final toRemove =
+        _enemyObjects.keys.where((id) => !liveIds.contains(id)).toList();
     for (final id in toRemove) {
       final obj = _enemyObjects.remove(id);
       if (obj != null) {
@@ -94,25 +96,29 @@ class _GameScreenState extends ConsumerState<GameScreen>
     if (_resultShown) return;
     _resultShown = true;
     _ticker.stop();
+    final l10n = AppLocalizations.of(context);
     final isVictory = status == GameStatus.victory;
+    final score = ref.read(gameStateProvider).score;
     final result = await showDialog<_ResultAction>(
       context: context,
       barrierDismissible: false,
       builder: (_) => AlertDialog(
-        title: Text(isVictory ? 'Victory!' : 'Game Over'),
+        title: Text(
+          isVictory ? l10n.resultVictoryTitle : l10n.resultGameOverTitle,
+        ),
         content: Text(
           isVictory
-              ? 'You defeated all enemies. Score: ${ref.read(gameStateProvider).score}'
-              : 'You were defeated. Score: ${ref.read(gameStateProvider).score}',
+              ? l10n.resultVictoryBody(score)
+              : l10n.resultDefeatBody(score),
         ),
         actions: [
           TextButton(
             onPressed: () => Navigator.pop(context, _ResultAction.menu),
-            child: const Text('Main Menu'),
+            child: Text(l10n.resultMainMenu),
           ),
           ElevatedButton(
             onPressed: () => Navigator.pop(context, _ResultAction.retry),
-            child: const Text('Retry'),
+            child: Text(l10n.resultRetry),
           ),
         ],
       ),
@@ -146,6 +152,8 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+
     ref.listen<GameState>(gameStateProvider, (prev, next) {
       if (next.isOver && (prev?.isOver != true)) {
         // ignore: unawaited_futures
@@ -156,9 +164,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
     final game = ref.watch(gameStateProvider);
 
     return Scaffold(
-      appBar: AppBar(
-        title: Text('Game - ${widget.character.name}'),
-      ),
+      appBar: AppBar(title: Text(l10n.gameTitle(widget.character.name))),
       body: Column(
         children: [
           _HudBar(
@@ -184,11 +190,11 @@ class _GameScreenState extends ConsumerState<GameScreen>
               children: [
                 ElevatedButton(
                   onPressed: () => _move(dx: -GameConstants.moveStep),
-                  child: const Text('Left'),
+                  child: Text(l10n.gameDirLeft),
                 ),
                 ElevatedButton(
                   onPressed: () => _move(dx: GameConstants.moveStep),
-                  child: const Text('Right'),
+                  child: Text(l10n.gameDirRight),
                 ),
               ],
             ),
@@ -198,11 +204,11 @@ class _GameScreenState extends ConsumerState<GameScreen>
             children: [
               ElevatedButton(
                 onPressed: () => _move(dz: -GameConstants.moveStep),
-                child: const Text('Forward'),
+                child: Text(l10n.gameDirForward),
               ),
               ElevatedButton(
                 onPressed: () => _move(dz: GameConstants.moveStep),
-                child: const Text('Backward'),
+                child: Text(l10n.gameDirBackward),
               ),
             ],
           ),
@@ -213,9 +219,10 @@ class _GameScreenState extends ConsumerState<GameScreen>
                 backgroundColor: Colors.red,
                 foregroundColor: Colors.white,
               ),
-              onPressed: game.playerAttackCooldownRemaining > 0 ? null : _attack,
+              onPressed:
+                  game.playerAttackCooldownRemaining > 0 ? null : _attack,
               icon: const Icon(Icons.flash_on),
-              label: const Text('Attack'),
+              label: Text(l10n.gameActionAttack),
             ),
           ),
         ],
@@ -226,7 +233,7 @@ class _GameScreenState extends ConsumerState<GameScreen>
 
 enum _ResultAction { retry, menu }
 
-class _HudBar extends StatelessWidget {
+class _HudBar extends ConsumerWidget {
   const _HudBar({
     required this.hp,
     required this.maxHp,
@@ -240,7 +247,8 @@ class _HudBar extends StatelessWidget {
   final int enemiesLeft;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final ratio = maxHp == 0 ? 0.0 : hp / maxHp;
     return Padding(
       padding: const EdgeInsets.all(12),
@@ -249,8 +257,8 @@ class _HudBar extends StatelessWidget {
         children: [
           Row(
             children: [
-              Expanded(child: Text('HP: $hp / $maxHp')),
-              Text('Score: $score    Enemies: $enemiesLeft'),
+              Expanded(child: Text(l10n.gameHudHp(hp, maxHp))),
+              Text(l10n.gameHudScoreEnemies(score, enemiesLeft)),
             ],
           ),
           const SizedBox(height: 4),

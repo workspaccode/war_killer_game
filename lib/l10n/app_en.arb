@@ -1,0 +1,81 @@
+{
+  "@@locale": "en",
+  "appTitle": "War Killer Game",
+
+  "menuStartGame": "Start Game",
+  "menuSelectCharacter": "Select Character",
+  "menuProfile": "Profile",
+  "menuSettings": "Settings",
+  "menuEnemyInfo": "Enemy Info",
+  "menuSelectedCharacter": "Selected Character: {name}",
+  "@menuSelectedCharacter": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+
+  "errorTitle": "Error",
+  "errorNoCharacter": "No character selected. Go back and select one.",
+
+  "selectCharacterTitle": "Select Character",
+
+  "profileTitle": "Profile",
+  "profileLevel": "Level",
+  "profileExperience": "Experience",
+  "profileBestScore": "Best Score",
+  "profileRename": "Rename",
+  "profileResetProgress": "Reset Progress",
+  "profilePlayerName": "Player Name",
+  "actionCancel": "Cancel",
+  "actionSave": "Save",
+
+  "settingsTitle": "Settings",
+  "settingsMusicVolume": "Music Volume",
+  "settingsSfxVolume": "Sound Effects Volume",
+  "settingsLanguage": "Language",
+  "languageSystem": "System default",
+  "languageEnglish": "English",
+  "languageArabic": "العربية",
+
+  "enemyInfoTitle": "Enemy Info",
+  "enemyStatHp": "HP",
+  "enemyStatAtk": "ATK",
+  "enemyStatSpeed": "Speed",
+  "enemyGoblinName": "Goblin",
+  "enemyGoblinDescription": "Basic enemy. Moves toward the player and strikes on contact.",
+
+  "gameTitle": "Game - {name}",
+  "@gameTitle": {
+    "placeholders": { "name": { "type": "String" } }
+  },
+  "gameHudHp": "HP: {hp} / {max}",
+  "@gameHudHp": {
+    "placeholders": {
+      "hp": { "type": "int" },
+      "max": { "type": "int" }
+    }
+  },
+  "gameHudScoreEnemies": "Score: {score}    Enemies: {count}",
+  "@gameHudScoreEnemies": {
+    "placeholders": {
+      "score": { "type": "int" },
+      "count": { "type": "int" }
+    }
+  },
+  "gameDirLeft": "Left",
+  "gameDirRight": "Right",
+  "gameDirForward": "Forward",
+  "gameDirBackward": "Backward",
+  "gameActionAttack": "Attack",
+
+  "resultVictoryTitle": "Victory!",
+  "resultGameOverTitle": "Game Over",
+  "resultVictoryBody": "You defeated all enemies. Score: {score}",
+  "@resultVictoryBody": {
+    "placeholders": { "score": { "type": "int" } }
+  },
+  "resultDefeatBody": "You were defeated. Score: {score}",
+  "@resultDefeatBody": {
+    "placeholders": { "score": { "type": "int" } }
+  },
+  "resultMainMenu": "Main Menu",
+  "resultRetry": "Retry"
+}

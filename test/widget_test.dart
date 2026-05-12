@@ -4,11 +4,23 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:war_killer_game/data/player_profile.dart';
+import 'package:war_killer_game/l10n/generated/app_localizations.dart';
 import 'package:war_killer_game/main.dart';
 import 'package:war_killer_game/models/character.dart';
 import 'package:war_killer_game/models/ninja.dart';
 import 'package:war_killer_game/models/water_character.dart';
 import 'package:war_killer_game/screens/select_character/select_character_screen.dart';
+
+Widget _wrap(Widget child) {
+  return ProviderScope(
+    child: MaterialApp(
+      locale: const Locale('en'),
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      home: child,
+    ),
+  );
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -86,12 +98,9 @@ void main() {
   });
 
   group('SelectCharacterScreen', () {
-    testWidgets('lists Ninja and Water', (tester) async {
-      await tester.pumpWidget(
-        const ProviderScope(
-          child: MaterialApp(home: SelectCharacterScreen()),
-        ),
-      );
+    testWidgets('lists Ninja and Water (en locale)', (tester) async {
+      await tester.pumpWidget(_wrap(const SelectCharacterScreen()));
+      await tester.pumpAndSettle();
       expect(find.text('Ninja'), findsOneWidget);
       expect(find.text('Water'), findsOneWidget);
     });
@@ -100,6 +109,7 @@ void main() {
   group('MainMenuScreen', () {
     testWidgets('Start Game disabled until character selected', (tester) async {
       await tester.pumpWidget(const ProviderScope(child: MyApp()));
+      await tester.pumpAndSettle();
       final startBtn = tester.widget<ElevatedButton>(
         find.widgetWithText(ElevatedButton, 'Start Game'),
       );

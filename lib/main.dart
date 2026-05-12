@@ -1,27 +1,33 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'package:war_killer_game/l10n/generated/app_localizations.dart';
 import 'package:war_killer_game/models/character.dart';
 import 'package:war_killer_game/screens/game_screen.dart';
 import 'package:war_killer_game/screens/info_enemy_monster/info_enemy_monster_screen.dart';
 import 'package:war_killer_game/screens/profile_screen.dart';
 import 'package:war_killer_game/screens/select_character/select_character_screen.dart';
 import 'package:war_killer_game/screens/settings_screen.dart';
+import 'package:war_killer_game/state/locale_notifier.dart';
 
 void main() {
   runApp(const ProviderScope(child: MyApp()));
 }
 
-class MyApp extends StatelessWidget {
+class MyApp extends ConsumerWidget {
   const MyApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
+
     return MaterialApp(
-      title: 'War Killer Game',
-      theme: ThemeData(
-        primarySwatch: Colors.blue,
-      ),
+      onGenerateTitle: (ctx) => AppLocalizations.of(ctx).appTitle,
+      locale: locale,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      supportedLocales: AppLocalizations.supportedLocales,
+      theme: _buildTheme(Brightness.light),
+      darkTheme: _buildTheme(Brightness.dark),
       initialRoute: '/',
       routes: {
         '/': (context) => const MainMenuScreen(),
@@ -44,6 +50,22 @@ class MyApp extends StatelessWidget {
       },
     );
   }
+
+  ThemeData _buildTheme(Brightness brightness) {
+    final colorScheme = ColorScheme.fromSeed(
+      seedColor: const Color(0xFF6A1B1B),
+      brightness: brightness,
+    );
+    return ThemeData(
+      colorScheme: colorScheme,
+      useMaterial3: true,
+      elevatedButtonTheme: ElevatedButtonThemeData(
+        style: ElevatedButton.styleFrom(
+          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 12),
+        ),
+      ),
+    );
+  }
 }
 
 class MainMenuScreen extends StatefulWidget {
@@ -58,10 +80,11 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final selected = _selectedCharacter;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('War Killer Game'),
+        title: Text(l10n.appTitle),
       ),
       body: Center(
         child: Column(
@@ -77,7 +100,7 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                       );
                     }
                   : null,
-              child: const Text('Start Game'),
+              child: Text(l10n.menuStartGame),
             ),
             ElevatedButton(
               onPressed: () async {
@@ -92,26 +115,27 @@ class _MainMenuScreenState extends State<MainMenuScreen> {
                   });
                 }
               },
-              child: const Text('Select Character'),
+              child: Text(l10n.menuSelectCharacter),
             ),
-            if (selected != null) Text('Selected Character: ${selected.name}'),
+            if (selected != null)
+              Text(l10n.menuSelectedCharacter(selected.name)),
             ElevatedButton(
               onPressed: () {
                 Navigator.pushNamed(context, '/profile');
               },
-              child: const Text('Profile'),
+              child: Text(l10n.menuProfile),
             ),
             ElevatedButton(
               onPressed: () {
                 Navigator.pushNamed(context, '/settings');
               },
-              child: const Text('Settings'),
+              child: Text(l10n.menuSettings),
             ),
             ElevatedButton(
               onPressed: () {
                 Navigator.pushNamed(context, '/info-enemy-monster');
               },
-              child: const Text('Enemy Info'),
+              child: Text(l10n.menuEnemyInfo),
             ),
           ],
         ),
@@ -125,11 +149,10 @@ class _InvalidGameArgsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Error')),
-      body: const Center(
-        child: Text('No character selected. Go back and select one.'),
-      ),
+      appBar: AppBar(title: Text(l10n.errorTitle)),
+      body: Center(child: Text(l10n.errorNoCharacter)),
     );
   }
 }
